@@ -9,7 +9,7 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 //const BASE_URL = 'http://192.168.0.90:8000/api';
 //const BASE_URL = 'http://10.226.4.196:8000/api';
 //const BASE_URL = 'http://10.10.14.58:8000/api';
-const BASE_URL = "http://192.168.0.35:8000/api";
+const BASE_URL = "http://192.168.1.110:8000/api";
 
 // Gatewaysiz mimari: servis bazlı base URL'ler
 function deriveOrigin(urlStr: string): string {
@@ -23,12 +23,12 @@ function deriveOrigin(urlStr: string): string {
 
 const ORIGIN = deriveOrigin(BASE_URL);
 // ELB sabit IP/port kullanımı (env ile override etmeye gerek yoksa doğrudan sabitle)
-const USER_BASE = "http://192.168.0.35:8001";
-const LESSON_BASE = "http://192.168.0.35:8002";
-const SCORE_BASE = "http://192.168.0.35:8003";
-const ANIMAL_BASE = "http://192.168.0.35:8004";
-const MEDIA_BASE = "http://192.168.0.35:8010";
-const MODELARTS_BASE = "http://192.168.0.35:8011";
+const USER_BASE = "http://192.168.1.110:8001";
+const LESSON_BASE = "http://192.168.1.110:8002";
+const SCORE_BASE = "http://192.168.1.110:8003";
+const ANIMAL_BASE = "http://192.168.1.110:8004";
+const MEDIA_BASE = "http://192.168.1.110:8010";
+const MODELARTS_BASE = "http://192.168.1.110:8011";
 
 interface RegisterData {
   username: string;
@@ -92,7 +92,7 @@ class ApiService {
   private mediaCache: Map<string, { url: string; expiresAt: number }> =
     new Map();
 
-  private constructor() {}
+  private constructor() { }
 
   static getInstance(): ApiService {
     if (!ApiService.instance) {
@@ -423,10 +423,10 @@ class ApiService {
         objectKeys.map(async (k) => {
           try {
             await this.getSignedMediaUrl(k, ttl);
-          } catch {}
+          } catch { }
         }),
       );
-    } catch {}
+    } catch { }
   }
 
   // 🔍 Utility fonksiyonlar

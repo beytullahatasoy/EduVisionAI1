@@ -2,7 +2,7 @@ import ApiService from "./ApiService";
 
 // Metro bundler loglarında görülen IP: 192.168.3.202
 // Local backend portu: 8002
-const LOCAL_LESSON_SERVICE_URL = "http://192.168.0.35:8002";
+const LOCAL_LESSON_SERVICE_URL = "http://192.168.1.110:8002";
 
 export interface Story {
   story: string;
@@ -13,7 +13,7 @@ export interface Story {
 class StoryService {
   private static instance: StoryService;
 
-  private constructor() {}
+  private constructor() { }
 
   static getInstance(): StoryService {
     if (!StoryService.instance) {
